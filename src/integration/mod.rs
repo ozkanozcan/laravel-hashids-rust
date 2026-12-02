@@ -11,4 +11,4 @@ mod routing;
 pub use config::HashidsConfig;
 pub use helpers::{connection, decode, decode_hex, decode_id, encode, encode_hex, encode_id, manager};
 pub use provider::HashidsServiceProvider;
-pub use routing::{Encoded, EncodedModel};
+pub use routing::{Hashed, HashidsModel};

@@ -9,7 +9,7 @@
 
 use laravel::Application;
 use laravel::routing::Bound;
-use laravel_hashids::{Encoded, EncodedModel, HashidsServiceProvider};
+use laravel_hashids::{Hashed, HashidsModel, HashidsServiceProvider};
 
 #[derive(Clone)]
 struct Post {
@@ -17,14 +17,14 @@ struct Post {
     title: String,
 }
 
-impl EncodedModel for Post {
+impl HashidsModel for Post {
     const PARAMETER: &'static str = "post";
 
-    fn id(&self) -> u64 {
+    fn hashid_key(&self) -> u64 {
         self.id
     }
 
-    async fn find_by_id(id: u64) -> laravel::Result<Option<Self>> {
+    async fn find_by_hashid(id: u64) -> laravel::Result<Option<Self>> {
         // A real application loads the post from the database here.
         Ok((id == 7).then(|| Post {
             id,
@@ -34,7 +34,7 @@ impl EncodedModel for Post {
 }
 
 // GET /posts/{post}
-async fn show(Bound(post): Bound<Encoded<Post>>) -> String {
+async fn show(Bound(post): Bound<Hashed<Post>>) -> String {
     post.title.clone()
 }
 
@@ -55,7 +55,7 @@ async fn main() -> laravel::Result<()> {
         id: 7,
         title: "Hello".to_owned(),
     };
-    let encoded = app.scope(async || post.encoded_id().await).await?;
+    let encoded = app.scope(async || post.hashid().await).await?;
 
     println!("/posts/{encoded}");
 

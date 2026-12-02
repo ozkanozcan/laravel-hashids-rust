@@ -13,7 +13,7 @@
 //! - The **`laravel` feature** (on by default) adds [`integration`]: the `hashids` config section
 //!   read from `HASHIDS_*` variables, the [`HashidsServiceProvider`], container helpers
 //!   ([`encode_id`], [`decode_id`], ...) and route model binding by encoded id
-//!   ([`EncodedModel`] with [`Encoded`]).
+//!   ([`HashidsModel`] with [`Hashed`]).
 //!
 //! The salt is a secret: it never appears in logs, errors or `Debug` output.
 //!
@@ -34,6 +34,6 @@ pub use manager::{Connection, HashidsManager};
 
 #[cfg(feature = "laravel")]
 pub use integration::{
-    Encoded, EncodedModel, HashidsConfig, HashidsServiceProvider, connection, decode, decode_hex, decode_id, encode,
+    Hashed, HashidsConfig, HashidsModel, HashidsServiceProvider, connection, decode, decode_hex, decode_id, encode,
     encode_hex, encode_id, manager,
 };

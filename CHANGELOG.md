@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
 
+## [0.2.0] - 2026-12-02
+
+### Changed
+
+- **Breaking:** the route model binding names no longer clash with `laravel-sqids`, so one model can implement both. `EncodedModel` is now `HashidsModel`, `Encoded<T>` is now `Hashed<T>`, `EncodedModel::id` is `hashid_key`, `find_by_id` is `find_by_hashid` and `encoded_id` is `hashid`. No deprecated aliases are provided because an alias would bring the clash back. Migrating: replace the old names in imports, `impl` blocks and handler signatures. This release should be versioned 0.2.0.
+
 ## [0.1.1] - 2026-12-02
 
 ### Changed

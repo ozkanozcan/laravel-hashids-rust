@@ -96,36 +96,36 @@ Or inject the manager: `Inject<HashidsManager>`, `laravel::resolve::<HashidsMana
 
 ## Route model binding by encoded id
 
-Laravel Rust's route model binding has an extension point, the `RouteModel` trait. `Encoded<T>` implements it, so a
+Laravel Rust's route model binding has an extension point, the `RouteModel` trait. `Hashed<T>` implements it, so a
 route like `/posts/{post}` can take `/posts/jR`:
 
 ```rust
 use laravel::routing::Bound;
-use laravel_hashids::{Encoded, EncodedModel};
+use laravel_hashids::{Hashed, HashidsModel};
 
-impl EncodedModel for Post {
+impl HashidsModel for Post {
     const PARAMETER: &'static str = "post";
     // const CONNECTION: Option<&'static str> = Some("alternative"); // default: the default connection
 
-    fn id(&self) -> u64 {
+    fn hashid_key(&self) -> u64 {
         self.id
     }
 
-    async fn find_by_id(id: u64) -> laravel::Result<Option<Self>> {
+    async fn find_by_hashid(id: u64) -> laravel::Result<Option<Self>> {
         Post::find(id).await
     }
 }
 
 // GET /posts/{post}
-pub async fn show(Bound(post): Bound<Encoded<Post>>) -> String {
+pub async fn show(Bound(post): Bound<Hashed<Post>>) -> String {
     post.title.clone()
 }
 
-// Build links: post.encoded_id().await?
+// Build links: post.hashid().await?
 ```
 
 An id that does not decode (plain numbers, another salt, tampering) or names no record answers `404`. The framework's
-once-per-request lookup is shared. `Encoded<T>` dereferences to the model.
+once-per-request lookup is shared. `Hashed<T>` dereferences to the model.
 
 ## Plain Rust
 

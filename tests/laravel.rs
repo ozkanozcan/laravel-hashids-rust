@@ -6,7 +6,7 @@ use std::sync::Arc;
 use laravel::foundation::ApplicationBuilder;
 use laravel::routing::Bound;
 use laravel::testing::prelude::*;
-use laravel_hashids::{ConnectionConfig, Encoded, EncodedModel, HashidsConfig, HashidsManager, HashidsServiceProvider};
+use laravel_hashids::{ConnectionConfig, Hashed, HashidsConfig, HashidsManager, HashidsModel, HashidsServiceProvider};
 
 const SALT: &str = "this is my salt";
 const ALPHABET: &str = "xzal86grmb4jhysfoqp3we7291kuct5iv0nd";
@@ -140,14 +140,14 @@ struct Post {
     id: u64,
 }
 
-impl EncodedModel for Post {
+impl HashidsModel for Post {
     const PARAMETER: &'static str = "post";
 
-    fn id(&self) -> u64 {
+    fn hashid_key(&self) -> u64 {
         self.id
     }
 
-    async fn find_by_id(id: u64) -> laravel::Result<Option<Self>> {
+    async fn find_by_hashid(id: u64) -> laravel::Result<Option<Self>> {
         Ok((1..=3).contains(&id).then_some(Post { id }))
     }
 }
@@ -157,24 +157,24 @@ struct Secret {
     id: u64,
 }
 
-impl EncodedModel for Secret {
+impl HashidsModel for Secret {
     const PARAMETER: &'static str = "secret";
     const CONNECTION: Option<&'static str> = Some("secrets");
 
-    fn id(&self) -> u64 {
+    fn hashid_key(&self) -> u64 {
         self.id
     }
 
-    async fn find_by_id(id: u64) -> laravel::Result<Option<Self>> {
+    async fn find_by_hashid(id: u64) -> laravel::Result<Option<Self>> {
         Ok(Some(Secret { id }))
     }
 }
 
-async fn show_post(Bound(post): Bound<Encoded<Post>>) -> String {
+async fn show_post(Bound(post): Bound<Hashed<Post>>) -> String {
     format!("post {}", post.id)
 }
 
-async fn show_secret(Bound(secret): Bound<Encoded<Secret>>) -> String {
+async fn show_secret(Bound(secret): Bound<Hashed<Secret>>) -> String {
     format!("secret {}", secret.id)
 }
 
@@ -199,7 +199,7 @@ fn routed() -> Application {
 async fn a_route_parameter_takes_an_encoded_id() {
     let app = routed();
     let id = app
-        .scope(async || Post { id: 2 }.encoded_id().await)
+        .scope(async || Post { id: 2 }.hashid().await)
         .await
         .expect("encodes");
 
@@ -228,7 +228,7 @@ async fn invalid_unknown_and_foreign_ids_answer_404() {
 async fn a_model_can_pick_its_connection() {
     let app = routed();
     let id = app
-        .scope(async || Secret { id: 5 }.encoded_id().await)
+        .scope(async || Secret { id: 5 }.hashid().await)
         .await
         .expect("encodes");
     let default_id = app
