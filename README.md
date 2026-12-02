@@ -1,6 +1,6 @@
 # laravel-hashids
 
-> Part of **OzSuite**, open-source packages for Laravel Rust by Özkan Özcan. See [all OzSuite packages](https://github.com/ozkanozcan/laravel-rust-packages).
+> Part of **OzSuite**, open-source packages for Laravel Rust by Özkan Özcan. A community package, not an official Laravel package. See [all OzSuite packages](https://github.com/ozkanozcan/laravel-rust-packages).
 
 [Hashids](https://hashids.org) for [Laravel Rust](https://laravel.com/rust), compatible with the ids that PHP produces:
 named connections, a container singleton, encode and decode helpers and route model binding by encoded id. It is the
