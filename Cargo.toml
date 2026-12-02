@@ -1,0 +1,33 @@
+[package]
+name = "laravel-hashids"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: Hashids for Laravel Rust, compatible with PHP vinkla/hashids ids: named connections, a container singleton, helpers and route model binding by encoded id"
+repository = "https://github.com/ozkanozcan/laravel-hashids-rust"
+documentation = "https://docs.rs/laravel-hashids"
+readme = "README.md"
+keywords = ["laravel", "hashids", "ids", "obfuscation", "ozsuite"]
+categories = ["web-programming", "encoding"]
+include = ["src/**", "examples/**", "tests/**", "Cargo.toml", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["laravel"]
+# The Laravel Rust integration: config section, service provider, container helpers and route model binding.
+laravel = ["dep:laravel-rust"]
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+thiserror = "2"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "routes"
+required-features = ["laravel"]
